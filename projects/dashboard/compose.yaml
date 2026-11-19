@@ -1,0 +1,11 @@
+services:
+  dashboard:
+    build:
+      context: ../..
+      dockerfile: projects/dashboard/Dockerfile
+    cap_add:
+      - NET_ADMIN
+    environment:
+      - DISPLAY
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
