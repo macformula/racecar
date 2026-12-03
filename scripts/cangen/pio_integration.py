@@ -41,6 +41,8 @@ if not cangen_dir.is_dir():
 # `pip install` is blocked by PEP 668. Use a small cached virtualenv in that
 # case instead of modifying the system or requiring PlatformIO's private venv.
 if not can_import_cangen(python_exe):
+    # Always use the cached venv whenever the PlatformIO Python cannot import
+    # cangen. Reuse it even if it already exists but is incomplete.
     core_dir = Path(
         os.environ.get("PLATFORMIO_CORE_DIR", Path.home() / ".platformio")
     )
@@ -50,15 +52,18 @@ if not can_import_cangen(python_exe):
     if not venv_py.exists():
         print(f"[cangen] Creating virtualenv at {venv_dir}")
         subprocess.run([python_exe, "-m", "venv", str(venv_dir)], check=True)
+    python_exe = str(venv_py)
 
+    # Install cangen and its runtime dependencies. Editable install alone
+    # does not pull in cantools/Jinja2 when the venv is created fresh.
     if not can_import_cangen(str(venv_py)):
         print(f"[cangen] Installing cangen into {venv_dir}")
-        subprocess.run(
-            [str(venv_py), "-m", "pip", "install", "-e", str(cangen_dir)],
-            check=True,
-        )
-
-    python_exe = str(venv_py)
+        req = cangen_dir / "requirements.txt"
+        cmd = [str(venv_py), "-m", "pip", "install"]
+        if req.is_file():
+            cmd += ["-r", str(req)]
+        cmd += ["-e", str(cangen_dir)]
+        subprocess.run(cmd, check=True)
 
 proj_dir = env.subst("$PROJECT_DIR")
 
