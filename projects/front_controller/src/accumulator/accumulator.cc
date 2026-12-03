@@ -261,6 +261,25 @@ static void UpdateStateMachine(ContactorFeedbacks fb) {
             break;
     }
 
+    // Contactor never reached the commanded state (HVIL / e-stop open)
+    bool waiting_for_contactor =
+        state == STARTUP_ENSURE_OPEN || state == STARTUP_CLOSE_NEG ||
+        state == STARTUP_CLOSE_PRECHARGE || state == STARTUP_CLOSE_POS ||
+        state == STARTUP_OPEN_PRECHARGE;
+
+    if (waiting_for_contactor && new_state == state &&
+        elapsed > timeout::CONTACTOR_RESPONSE) {
+        alerts::Get().accumulator_contactor_wrong_state = true;
+        new_state = ERROR;
+    }
+
+    // Precharge never completed
+    if (state == STARTUP_HOLD_CLOSE_PRECHARGE && new_state == state &&
+        elapsed > timeout::MAX_PRECHARGE_TIME) {
+        alerts::Get().accumulator_contactor_wrong_state = true;
+        new_state = ERROR;
+    }
+
     if (command == Command::OFF && state != IDLE && state != SHUTDOWN) {
         new_state = SHUTDOWN;
     }

@@ -32,6 +32,10 @@ const timeout_ms PACK_VOLTAGE_UPDATE = 500;
 const timeout_ms SHUTDOWN_RESET_DELAY = 5000;
 
 const timeout_ms MIN_PRECHARGE_TIME = 10000;
+
+const timeout_ms CONTACTOR_RESPONSE = 1000;
+const timeout_ms MAX_PRECHARGE_TIME = 20000;
+
 const timeout_ms SPEAKER_DURATION = 2000;
 const timeout_ms DASHBOARD_BOOT_TIME = 10000;
 
