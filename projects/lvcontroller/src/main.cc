@@ -146,7 +146,7 @@ void Update_100hz(void) {
 
             // Give the driver 30 s to stop before we make them.
             if (elapsed > 30000) {
-                new_state = SHUTDOWN_PUMP_OFF;
+                new_state = PWRUP_SHUTDOWN_ON;//skip to waiting for the HV instead going to check accumulator
             }
             break;
 
