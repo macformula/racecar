@@ -30,11 +30,17 @@ void Display::CheckHvShutdown() {
         return;
     }
 
-    if (fc_msg->HvShutdown()) {
+    bool hv_shutdown = fc_msg->HvShutdown();
+
+    if (hv_shutdown && state_ != State::SHUTDOWN) {
+        //FC Entered Shutdown
         ChangeState(State::SHUTDOWN);
-    } else if (state_ == State::SHUTDOWN) {
+    } else if (!hv_shutdown && prev_hv_shutdown_ && state_ == State::SHUTDOWN) {
         ChangeState(State::PRESS_FOR_HV);
     }
+
+    //FC Finsihed Shutdown, reset the flag
+    prev_hv_shutdown_ = hv_shutdown;
 }
 
 void Display::ChangeState(State new_state_) {

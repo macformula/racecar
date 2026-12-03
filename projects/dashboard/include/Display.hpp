@@ -46,6 +46,7 @@ private:
     void CheckHvShutdown();
 
     std::optional<State> transition_;
+    bool prev_hv_shutdown_ = false;
     State state_ = State::SELECT_PROFILE;
     Screen* screen_;
 
