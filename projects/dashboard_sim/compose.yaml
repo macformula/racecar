@@ -2,7 +2,7 @@ services:
   dashboard:
     build:
       context: ../..
-      dockerfile: projects/dashboard/Dockerfile
+      dockerfile: projects/dashboard_sim/Dockerfile
     cap_add:
       - NET_ADMIN
     environment:

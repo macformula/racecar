@@ -29,11 +29,7 @@ def venv_python(venv: Path) -> Path:
 
 
 python_exe = env.subst("$PYTHONEXE")
-cangen_dir = (
-    Path(env.subst("$PROJECT_LIBDEPS_DIR"))
-    / env.subst("$PIOENV")
-    / "cangen"
-)
+cangen_dir = Path(env.subst("$PROJECT_LIBDEPS_DIR")) / env.subst("$PIOENV") / "cangen"
 if not cangen_dir.is_dir():
     cangen_dir = Path(env.Dir(".").abspath)
 
@@ -43,9 +39,7 @@ if not cangen_dir.is_dir():
 if not can_import_cangen(python_exe):
     # Always use the cached venv whenever the PlatformIO Python cannot import
     # cangen. Reuse it even if it already exists but is incomplete.
-    core_dir = Path(
-        os.environ.get("PLATFORMIO_CORE_DIR", Path.home() / ".platformio")
-    )
+    core_dir = Path(os.environ.get("PLATFORMIO_CORE_DIR", Path.home() / ".platformio"))
     venv_dir = core_dir / "cangen-venv"
     venv_py = venv_python(venv_dir)
 
