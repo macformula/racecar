@@ -1,0 +1,1 @@
+../../dashboard/Inc/lv_conf.h
